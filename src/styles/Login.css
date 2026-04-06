@@ -1,0 +1,197 @@
+/* ══════════════════════════════
+   LOGIN — Pantalla de acceso
+   ══════════════════════════════ */
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+}
+
+/* ── Panel izquierdo decorativo ─── */
+.login-hero {
+  background: linear-gradient(160deg, #2c1e0f 0%, #5c3a1e 60%, #a0522d 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 30% 70%, rgba(200,151,58,.18) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 20%, rgba(200,151,58,.1) 0%, transparent 50%);
+}
+
+.login-hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.login-hero-emoji {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.3));
+}
+
+.login-hero-name {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.login-hero-tagline {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255,255,255,.55);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Círculos decorativos */
+.login-hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(200,151,58,.2);
+}
+.login-hero-deco-1 { width: 300px; height: 300px; bottom: -80px; left: -80px; }
+.login-hero-deco-2 { width: 180px; height: 180px; top: 40px; right: -40px; border-color: rgba(255,255,255,.08); }
+
+/* ── Panel formulario ─────────────── */
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4rem;
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.login-form-sub {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ── Campos ── */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,151,58,.12);
+}
+
+/* ── Error ── */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--danger-bg);
+  border: 1px solid rgba(192,57,43,.15);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ── Botón submit ── */
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--brown) 0%, var(--gold-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(160,82,45,.3);
+  transition: opacity 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+
+.login-btn:hover  { opacity: 0.9; transform: translateY(-1px); }
+.login-btn:active { transform: translateY(0); }
+
+/* ── Hint de credenciales demo ── */
+.login-hint {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: var(--warning-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.login-hint strong { color: var(--text-primary); font-weight: 600; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-hero  { display: none; }
+  .login-form-panel { padding: 2rem 1.5rem; }
+}
