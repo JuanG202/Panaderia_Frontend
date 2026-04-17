@@ -91,7 +91,7 @@
   font-size: .95rem; font-weight: 700;
   border: 1.5px solid var(--border);
   transition: transform .15s; position: relative;
-  cursor: default; gap: .1rem;
+  cursor: pointer; gap: .1rem;
 }
 .tm-pill:hover { transform: scale(1.06); }
 .tm-pill.next {
@@ -99,6 +99,9 @@
   border-color: rgba(200,151,58,.35); box-shadow: 0 2px 8px rgba(200,151,58,.2);
 }
 .tm-pill-label { font-size: .5rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+
+/* Pills — formato NP01 es más ancho, se ajusta automáticamente con min-width */
+.tm-pill { min-width: 62px; padding: 0 .5rem; }
 
 @media (max-width: 640px) {
   .tm-page { padding: 1.5rem 1rem; }
