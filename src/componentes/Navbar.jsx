@@ -8,6 +8,7 @@ const NAV_BY_ROLE = {
     { to: "/inventario",label: "Inventario", icon: "box" },
     { to: "/reportes",  label: "Reportes",   icon: "bar-chart" },
     { to: "/usuarios",  label: "Usuarios",   icon: "users" },
+    { to: "/caja",      label:  "Caja",        icon: "shopping-bag" },
     { to: "/turnos",    label: "Turnos",     icon: "clock" },
     { to: "/pantalla",  label: "Pantalla",   icon: "monitor" },
   ],
@@ -41,7 +42,7 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <span className="navbar-brand">🥐 Panadería</span>
+      <span className="navbar-brand">🥐 Panadería PANSOTE</span>
       <ul className="navbar-links">
         {links.map(({ to, label, icon }) => (
           <li key={to}>

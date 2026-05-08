@@ -82,6 +82,18 @@ function AppRoutes({ productos, setProductos, turnos, setTurnos,
               <GestionUsuarios usuarios={usuarios} setUsuarios={setUsuarios} />
             </RolGuard>
           } />
+
+            <Route path="/caja" element={
+            <RolGuard roles={["admin"]}>
+              <CajeraView
+                productos={productos} setProductos={setProductos}
+                ventas={ventas} setVentas={setVentas}
+                turnos={turnos} setTurnos={setTurnos}
+                actualTurno={actualTurno} setActualTurno={setActualTurno}
+              />
+            </RolGuard>
+          } />
+          
           <Route path="/turnos" element={
             <RolGuard roles={["admin"]}>
               <TurnosManager turnos={turnos} setTurnos={setTurnos}
